@@ -22,7 +22,12 @@
 		// Some stricter flags (disabled by default)
 		"noUnusedLocals": false,
 		"noUnusedParameters": false,
-		"noPropertyAccessFromIndexSignature": false
+		"noPropertyAccessFromIndexSignature": false,
+
+		// Aliases
+		"paths": {
+			"@/*": ["./src/*"]
+		}
 	},
 	"include": ["src", "test", "cloudflare.config.ts", ".cloudflare/types"]
 }

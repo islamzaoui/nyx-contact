@@ -2,27 +2,38 @@
 	"name": "nyx-contact",
 	"type": "module",
 	"private": true,
+	"license": "MIT",
 	"scripts": {
 		"prepare": "cf workers types; echo ''",
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
+		"test": "bun test",
 		"typecheck": "cf workers types && bun check",
 		"lint": "biome check",
 		"lint:fix": "biome check --write"
 	},
 	"dependencies": {
 		"@hono/cloudflare-workers": "1.0.1",
-		"hono": "5.0.5"
+		"@hono/standard-validator": "0.4.3",
+		"@scalar/hono-api-reference": "0.12.34",
+		"better-result": "3.0.1",
+		"hono": "5.0.5",
+		"hono-openapi": "1.7.0",
+		"ky": "2.3.0",
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
 		"@cloudflare/vite-plugin": "2.2.3",
+		"@standard-schema/spec": "1.1.0",
+		"@types/bun": "1.5.0",
 		"cf": "1.4.0",
 		"husky": "9.1.7",
 		"lint-staged": "17.7.1",
-		"typescript": "^5",
-		"vite": "8.4.5"
+		"typescript": "7.1.2",
+		"vite": "8.4.5",
+		"zod-compiler": "2.0.14"
 	},
 	"lint-staged": {
 		"*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
