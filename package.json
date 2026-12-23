@@ -1,0 +1,17 @@
+{
+	"name": "nyx-contact",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"typecheck": "bun check",
+		"lint": "biome check",
+		"lint:fix": "biome check --write"
+	},
+	"dependencies": {
+		"hono": "5.0.5"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"typescript": "^5"
+	}
+}
