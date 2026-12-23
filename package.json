@@ -3,15 +3,29 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
-		"typecheck": "bun check",
+		"prepare": "cf workers types; echo ''",
+		"dev": "cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"typecheck": "cf workers types && bun check",
 		"lint": "biome check",
 		"lint:fix": "biome check --write"
 	},
 	"dependencies": {
+		"@hono/cloudflare-workers": "1.0.1",
 		"hono": "5.0.5"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
-		"typescript": "^5"
-	}
+		"@cloudflare/vite-plugin": "2.2.3",
+		"cf": "1.4.0",
+		"husky": "9.1.7",
+		"lint-staged": "17.7.1",
+		"typescript": "^5",
+		"vite": "8.4.5"
+	},
+	"lint-staged": {
+		"*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+	},
+	"packageManager": "bun@1.5.0"
 }
